@@ -53,6 +53,13 @@ def validate(text):
                 if line[:2] in ("1.", "2.", "3.", "4.")]
     if len(subjects) != 4:
         problems.append("expected 4 subject variants, found %d" % len(subjects))
+    for subject in subjects:
+        # A subject must stay readable on a phone once filled in, so the
+        # template line itself, placeholders included, stays short.
+        if len(subject) > 40:
+            problems.append("subject too long for a phone: %s" % subject)
+    if text.lower().count("reply 1") < 2:
+        problems.append("the reply-1 call to action must return in the follow-up")
     return problems
 
 
